@@ -13,11 +13,11 @@ jobs:
         id: check_status
         run: |
           echo "正在查询今日签到状态..."
-          status_response=$(curl -s -X POST 'https://zly26.com/wp-json/b2/v1/getUserMission' \
+          status_response=$(curl -s -X POST 'https://zly27.com/wp-json/b2/v1/getUserMission' \
             -H 'authorization: ${{ secrets.AUTH_TOKEN }}' \
             -H 'cookie: ${{ secrets.COOKIE }}' \
             -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' \
-            -H 'referer: https://zly26.com/task' \
+            -H 'referer: https://zly27.com/task' \
             -H 'content-type: application/x-www-form-urlencoded' \
             --data 'count=10&paged=1')
 
@@ -73,11 +73,11 @@ jobs:
             echo "============================================"
 
             # --- 1. 获取全新挑战 ---
-            start_response=$(curl -s -X POST 'https://zly26.com/wp-json/b2/v1/flashMissionStart' \
+            start_response=$(curl -s -X POST 'https://zly27.com/wp-json/b2/v1/flashMissionStart' \
               -H 'authorization: ${{ secrets.AUTH_TOKEN }}' \
               -H 'cookie: ${{ secrets.COOKIE }}' \
               -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' \
-              -H 'referer: https://zly26.com/task')
+              -H 'referer: https://zly27.com/task')
             
             # 检查是否拿到了 challenge
             challenge=$(echo "$start_response" | jq -r '.challenge // empty' 2>/dev/null)
@@ -90,11 +90,11 @@ jobs:
             fi
 
             # --- 2. 回答站点并获取验证码 ---
-            answer_response=$(curl -s -X POST 'https://zly26.com/wp-json/b2/v1/flashMissionAnswer' \
+            answer_response=$(curl -s -X POST 'https://zly27.com/wp-json/b2/v1/flashMissionAnswer' \
               -H 'authorization: ${{ secrets.AUTH_TOKEN }}' \
               -H 'cookie: ${{ secrets.COOKIE }}' \
               -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' \
-              -H 'referer: https://zly26.com/task' \
+              -H 'referer: https://zly27.com/task' \
               -H 'content-type: application/x-www-form-urlencoded' \
               --data-urlencode "challenge=$challenge" \
               --data-urlencode "answers[0]=www.zcys.me")
@@ -127,11 +127,11 @@ jobs:
             echo "OCR 识别结果: [$img_code]"
 
             # --- 4. 提交最终签到 ---
-            final_response=$(curl -s -X POST 'https://zly26.com/wp-json/b2/v1/userMission' \
+            final_response=$(curl -s -X POST 'https://zly27.com/wp-json/b2/v1/userMission' \
               -H 'authorization: ${{ secrets.AUTH_TOKEN }}' \
               -H 'cookie: ${{ secrets.COOKIE }}' \
               -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' \
-              -H 'referer: https://zly26.com/task' \
+              -H 'referer: https://zly27.com/task' \
               -H 'content-type: application/x-www-form-urlencoded' \
               --data-urlencode "challenge=$challenge" \
               --data-urlencode "img_code=$img_code" \
